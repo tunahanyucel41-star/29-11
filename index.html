@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -313,7 +314,7 @@ button:hover{
     <div class="border"></div>
 
     <div class="message">
-        İyi ki doğdun güzel kız. ❤️ Umarım yeni yaşın sana hep mutluluk, huzur ve bolca kahkaha getirir. Dilerim kalbinden geçen her şey bir gün gerçek olur, yüzündeki gülümseme hiçbir zaman eksilmez. Hayat karşına hep güzel şeyler çıkarsın, hiçbir zaman kendini üzgün ve yalnız hissetme. Senin mutlu olman benim için gerçekten çok değerli. İyi ki hayatımdasın, iyi ki tanımışım seni. Daha birlikte nice güzel anılar biriktirelim. Seni seviyorum, yerin bende ayrı ufaklık. ❤️
+        İyi ki doğdun güzel kız. ❤️ Umarım yeni yaşın sana hep mutluluk, huzur ve bolca kahkaha getirir. Dilerim kalbinden geçen her şey bir gün gerçek olur, yüzündeki gülümseme hiçbir zaman eksilmez. Hayat karşına hep güzel şeyler çıkarsın, hiçbir zaman kendini üzgün ve yalnız hissetme. Senin mutlu olman benim için gerçekten çok değerli. İyi ki hayatımdasın, iyi ki tanımışım seni. Daha birlikte nice güzel anılar biriktirelim. Seni çok seviyorum, nice mutlu yaşlara güzel kız. ❤️
     </div>
 </section>
 
@@ -329,13 +330,17 @@ music.volume = 0.65;
 let currentPage = 0;
 
 function startExperience(){
+
+    // Müzik yalnızca HAZIRIM butonuyla başlar.
     music.play().catch(error=>{
         console.log("Müzik başlatılamadı:",error);
     });
+
     nextPage(1);
 }
 
 function nextPage(n){
+
     const oldPage = document.getElementById("page"+currentPage);
     const newPage = document.getElementById("page"+n);
 
@@ -397,22 +402,22 @@ scene.add(backLight);
 const cake = new THREE.Group();
 scene.add(cake);
 
-// Ana pasta gövdesi: koyulaştırılmış orta pembe
+// Ana pasta gövdesi: koyu toz pembe
 const cakeMaterial = new THREE.MeshStandardMaterial({
-    color:0x853252,
+    color:0xA64F70,
     roughness:0.34,
     metalness:0.02
 });
 
-// Pasta üstündeki süslemeler: arka plandan net ayrılan koyu toz pembe
+// Pasta üstündeki süslemeler: normal pembe
 const creamMaterial = new THREE.MeshStandardMaterial({
-    color:0xB85478,
+    color:0xD982A0,
     roughness:0.32
 });
 
 // Yan süslemeler: ana gövdeden daha koyu
 const darkPink = new THREE.MeshStandardMaterial({
-    color:0x521C30,
+    color:0x713047,
     roughness:0.30
 });
 
@@ -565,4 +570,56 @@ for(let i=0;i<8;i++){
 }
 
 createStrawberry(0,.48, .58,1.05);
-createStrawberry(-.4,-.2,.
+createStrawberry(-.4,-.2,.57,.8);
+
+/* ÜSTTE KÜÇÜK DEKORATİF İNCİLER */
+
+const pearlMaterial=new THREE.MeshStandardMaterial({
+    color:0xfff1f5,
+    roughness:.2,
+    metalness:.15
+});
+
+for(let i=0;i<24;i++){
+    const angle=i*Math.PI*2/24;
+
+    const pearl=new THREE.Mesh(
+        new THREE.SphereGeometry(.035,16,16),
+        pearlMaterial
+    );
+
+    pearl.position.set(
+        Math.cos(angle)*1.48,
+        .43,
+        Math.sin(angle)*1.48
+    );
+
+    cake.add(pearl);
+}
+
+/* PASTANIN DÖNÜŞÜ */
+
+function animateCake(){
+    requestAnimationFrame(animateCake);
+
+    cake.rotation.y+=.0045;
+
+    renderer.render(scene,camera);
+}
+
+animateCake();
+
+/* EKRAN BOYUTU */
+
+window.addEventListener("resize",()=>{
+    camera.aspect=window.innerWidth/window.innerHeight;
+    camera.updateProjectionMatrix();
+
+    renderer.setSize(window.innerWidth,window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+});
+
+</script>
+
+</body>
+</html>
