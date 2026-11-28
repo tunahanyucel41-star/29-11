@@ -329,3 +329,240 @@ music.volume = 0.65;
 let currentPage = 0;
 
 function startExperience(){
+    music.play().catch(error=>{
+        console.log("Müzik başlatılamadı:",error);
+    });
+    nextPage(1);
+}
+
+function nextPage(n){
+    const oldPage = document.getElementById("page"+currentPage);
+    const newPage = document.getElementById("page"+n);
+
+    oldPage.classList.remove("active");
+
+    setTimeout(()=>{
+        newPage.classList.add("active");
+    },100);
+
+    currentPage = n;
+}
+
+/* 3D PASTA */
+
+const canvas = document.getElementById("cakeCanvas");
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+    38,
+    window.innerWidth/window.innerHeight,
+    0.1,
+    100
+);
+
+camera.position.set(0,3.3,9.5);
+camera.lookAt(0,0,0);
+
+const renderer = new THREE.WebGLRenderer({
+    canvas:canvas,
+    alpha:true,
+    antialias:true
+});
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.setSize(window.innerWidth,window.innerHeight);
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+
+/* IŞIKLAR */
+
+scene.add(new THREE.AmbientLight(0xffffff,0.8));
+
+const mainLight = new THREE.DirectionalLight(0xffffff,2.4);
+mainLight.position.set(4,7,6);
+scene.add(mainLight);
+
+const pinkLight = new THREE.PointLight(0xff8eaf,1.2,12);
+pinkLight.position.set(-4,2,3);
+scene.add(pinkLight);
+
+const backLight = new THREE.PointLight(0xffd6e5,1.4,12);
+backLight.position.set(0,3,-5);
+scene.add(backLight);
+
+/* PASTA GRUBU */
+
+const cake = new THREE.Group();
+scene.add(cake);
+
+// Ana pasta gövdesi: koyulaştırılmış orta pembe
+const cakeMaterial = new THREE.MeshStandardMaterial({
+    color:0x853252,
+    roughness:0.34,
+    metalness:0.02
+});
+
+// Pasta üstündeki süslemeler: arka plandan net ayrılan koyu toz pembe
+const creamMaterial = new THREE.MeshStandardMaterial({
+    color:0xB85478,
+    roughness:0.32
+});
+
+// Yan süslemeler: ana gövdeden daha koyu
+const darkPink = new THREE.MeshStandardMaterial({
+    color:0x521C30,
+    roughness:0.30
+});
+
+const plateMaterial = new THREE.MeshStandardMaterial({
+    color:0xf2d6df,
+    metalness:0.35,
+    roughness:0.22
+});
+
+function makeCylinder(radiusTop,radiusBottom,height,material,y,segments=128){
+    const mesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(
+            radiusTop,
+            radiusBottom,
+            height,
+            segments
+        ),
+        material
+    );
+    mesh.position.y=y;
+    cake.add(mesh);
+    return mesh;
+}
+
+/* TABAK */
+
+makeCylinder(1.95,1.95,.16,plateMaterial,-1.22);
+makeCylinder(1.55,1.55,.12,plateMaterial,-1.34);
+
+/* PASTA GÖVDESİ */
+
+makeCylinder(1.55,1.55,1.45,cakeMaterial,-.45);
+
+/* PASTA ÜST KREMASI */
+
+makeCylinder(1.57,1.57,.16,creamMaterial,.33);
+
+/* KREMALI KENAR HALKALARI */
+
+function addTorus(radius,tube,material,y){
+    const mesh = new THREE.Mesh(
+        new THREE.TorusGeometry(radius,tube,16,128),
+        material
+    );
+    mesh.rotation.x=Math.PI/2;
+    mesh.position.y=y;
+    cake.add(mesh);
+    return mesh;
+}
+
+addTorus(1.54,.075,creamMaterial,.24);
+addTorus(1.54,.045,darkPink,-.92);
+
+/* KENARLARDAN SÜZÜLEN KREMA */
+
+for(let i=0;i<18;i++){
+    const angle=i*Math.PI*2/18;
+    const height=.25+Math.random()*.35;
+
+    const drip=new THREE.Mesh(
+        new THREE.SphereGeometry(.105,24,24),
+        creamMaterial
+    );
+
+    drip.scale.set(.85,height,1);
+    drip.position.set(
+        Math.cos(angle)*1.53,
+        .17-height*.4,
+        Math.sin(angle)*1.53
+    );
+
+    cake.add(drip);
+}
+
+/* ÜST KREMA SÜSLEMELERİ */
+
+for(let i=0;i<16;i++){
+    const angle=i*Math.PI*2/16;
+
+    const creamDot=new THREE.Mesh(
+        new THREE.SphereGeometry(.105,24,24),
+        creamMaterial
+    );
+
+    creamDot.position.set(
+        Math.cos(angle)*1.28,
+        .48,
+        Math.sin(angle)*1.28
+    );
+
+    cake.add(creamDot);
+}
+
+/* ÇİLEKLER */
+
+const strawberryMaterial = new THREE.MeshStandardMaterial({
+    color:0xc51e42,
+    roughness:.3
+});
+
+const strawberryLeafMaterial = new THREE.MeshStandardMaterial({
+    color:0x397c45,
+    roughness:.6
+});
+
+function createStrawberry(x,z,y,scale=1){
+
+    const group = new THREE.Group();
+
+    const berry = new THREE.Mesh(
+        new THREE.SphereGeometry(.17,32,32),
+        strawberryMaterial
+    );
+
+    berry.scale.set(.82,1.25,.82);
+    berry.position.y=.04;
+    group.add(berry);
+
+    // Yeşil yapraklar
+    for(let i=0;i<5;i++){
+        const leaf=new THREE.Mesh(
+            new THREE.ConeGeometry(.065,.18,8),
+            strawberryLeafMaterial
+        );
+
+        const a=i*Math.PI*2/5;
+        leaf.position.set(
+            Math.cos(a)*.07,
+            .21,
+            Math.sin(a)*.07
+        );
+        leaf.rotation.z=Math.cos(a)*.5;
+        leaf.rotation.x=Math.sin(a)*.5;
+        group.add(leaf);
+    }
+
+    group.position.set(x,y,z);
+    group.scale.setScalar(scale);
+    cake.add(group);
+}
+
+for(let i=0;i<8;i++){
+    const angle=i*Math.PI*2/8;
+    createStrawberry(
+        Math.cos(angle)*.85,
+        Math.sin(angle)*.85,
+        .54,
+        .9
+    );
+}
+
+createStrawberry(0,.48, .58,1.05);
+createStrawberry(-.4,-.2,.
