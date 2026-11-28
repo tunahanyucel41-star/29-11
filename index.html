@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -7,767 +6,289 @@
 <title>İyi Doğdun Güzel Kız ❤️</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&display=swap');
-
-:root {
-  --bg: #d9a4b4;
-  --wine: #762d49;
-  --lilac: #d9b5ff;
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    overflow:hidden;
+    background:radial-gradient(circle at center,#e9b9c9,#d99aae);
+    font-family:'Segoe Script',cursive;
+    color:#922e59;
 }
-
-* { box-sizing: border-box; }
-
-html, body {
-  margin: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
+.page{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 1.2s ease;
 }
-
-body {
-  font-family: 'Cormorant Garamond', serif;
-  background: var(--bg);
-  color: var(--wine);
+.page.active{opacity:1;pointer-events:auto}
+.stars{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background-image:
+    radial-gradient(2px 2px at 20% 30%,white,transparent),
+    radial-gradient(2px 2px at 70% 20%,white,transparent),
+    radial-gradient(2px 2px at 40% 80%,white,transparent),
+    radial-gradient(2px 2px at 85% 65%,white,transparent);
+    background-size:180px 180px;
+    animation:twinkle 4s infinite alternate;
 }
-
-#background {
-  position: fixed;
-  inset: 0;
-  z-index: -5;
-  background:
-    radial-gradient(ellipse at 50% 43%, rgba(255,231,239,.55), transparent 53%),
-    radial-gradient(ellipse at 12% 12%, rgba(255,255,255,.2), transparent 35%),
-    linear-gradient(135deg,#dcaaba,#c9879e 55%,#dba8b8);
+@keyframes twinkle{from{opacity:.3}to{opacity:1}}
+.border{
+    position:absolute;
+    inset:15px;
+    border:2px solid #a9436c;
+    border-radius:18px;
+    box-shadow:0 0 18px #a9436c,inset 0 0 18px #a9436c;
+    pointer-events:none;
 }
-
-#stars {
-  position: fixed;
-  inset: 0;
-  z-index: -3;
-  pointer-events: none;
+h1{
+    position:absolute;
+    top:8%;
+    font-size:clamp(25px,5vw,48px);
+    text-shadow:0 0 15px #fff;
+    text-align:center;
 }
-
-.star {
-  position: absolute;
-  width: 2px;
-  height: 2px;
-  border-radius: 50%;
-  background: #fff8fc;
-  box-shadow: 0 0 8px 2px rgba(255,240,248,.7);
-  animation: twinkle 3s ease-in-out infinite;
+.skip{
+    position:absolute;
+    bottom:35px;
+    right:40px;
+    border:1px solid #a9436c;
+    color:#922e59;
+    background:#ffffff45;
+    padding:12px 28px;
+    border-radius:30px;
+    cursor:pointer;
+    letter-spacing:3px;
+    z-index:20;
+    transition:.3s;
 }
-
-@keyframes twinkle {
-  0%,100% { opacity: .2; transform: scale(.7); }
-  50% { opacity: 1; transform: scale(1.5); }
+.skip:hover{background:#a9436c;color:white}
+#cakeCanvas{
+    width:100%;
+    height:65%;
 }
-
-#frame {
-  position: fixed;
-  inset: 13px;
-  border: 1px solid rgba(111,36,65,.55);
-  border-radius: 20px;
-  box-shadow: inset 0 0 22px rgba(100,30,55,.18), 0 0 18px rgba(255,230,240,.22);
-  pointer-events: none;
-  z-index: 20;
+.bouquet-img{
+    width:min(75vw,550px);
+    max-height:75vh;
+    object-fit:contain;
+    filter:drop-shadow(0 15px 20px #71324b55);
+    animation:appear 2s ease both;
 }
-
-#frame:after {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  border: 1px solid rgba(255,235,242,.32);
-  border-radius: 15px;
+@keyframes appear{
+    from{opacity:0;transform:translateY(60px) scale(.8)}
+    to{opacity:1;transform:translateY(0) scale(1)}
 }
-
-.corner {
-  position: absolute;
-  width: 55px;
-  height: 55px;
-  border-color: #82324f;
-  border-style: solid;
+.butterfly{
+    position:absolute;
+    width:48px;
+    animation:fly 8s ease-in-out infinite;
+    z-index:2;
+    pointer-events:none;
 }
-
-.tl { top:0; left:0; border-width:3px 0 0 3px; border-radius:16px 0 0; }
-.tr { top:0; right:0; border-width:3px 3px 0 0; border-radius:0 16px 0 0; }
-.bl { bottom:0; left:0; border-width:0 0 3px 3px; border-radius:0 0 0 16px; }
-.br { bottom:0; right:0; border-width:0 3px 3px 0; border-radius:0 0 16px 0; }
-
-.page {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  opacity: 0;
-  visibility: hidden;
-  transform: scale(1.025);
-  transition: opacity 1s ease, transform 1.3s ease, visibility 1s;
+.butterfly svg{width:100%;overflow:visible}
+.wings{
+    transform-origin:50% 50%;
+    animation:flap .35s ease-in-out infinite alternate;
 }
-
-.page.active {
-  opacity: 1;
-  visibility: visible;
-  transform: scale(1);
+@keyframes flap{from{transform:scaleX(.25)}to{transform:scaleX(1)}}
+@keyframes fly{
+    0%{transform:translate(0,0) rotate(-10deg)}
+    25%{transform:translate(35px,-45px) rotate(12deg)}
+    50%{transform:translate(-20px,-80px) rotate(-8deg)}
+    75%{transform:translate(-50px,-25px) rotate(15deg)}
+    100%{transform:translate(0,0) rotate(-10deg)}
 }
-
-#cakeTitle {
-  position: absolute;
-  top: 7.5%;
-  width: 100%;
-  text-align: center;
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(42px,6vw,72px);
-  color: #762b48;
-  text-shadow: 0 2px 2px rgba(255,225,235,.7), 0 0 18px rgba(255,230,240,.55);
-  z-index: 3;
-  pointer-events: none;
-}
-
-.scene {
-  width: min(94vw,850px);
-  height: min(68vh,650px);
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  outline: none;
-}
-
-.skip {
-  position: absolute;
-  bottom: 7%;
-  padding: 11px 32px;
-  border: 1px solid rgba(255,230,240,.8);
-  border-radius: 30px;
-  background: rgba(111,38,66,.78);
-  color: #fff1f5;
-  font: 13px Georgia,serif;
-  letter-spacing: 4px;
-  cursor: pointer;
-  transition: .35s;
-  box-shadow: 0 5px 22px rgba(80,20,45,.18);
-  z-index: 15;
-}
-
-.skip:hover {
-  background: #873653;
-  transform: translateY(-3px);
-  box-shadow: 0 8px 28px rgba(80,20,45,.3);
-}
-
-/* BUKET */
-#bouquetPage { overflow: hidden; }
-
-.bouquet-wrap {
-  position: relative;
-  width: min(88vw,690px);
-  height: min(78vh,790px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2;
-  animation: bouquetEnter 1.7s cubic-bezier(.2,.75,.25,1) both;
-}
-
-.bouquet-img {
-  display: block;
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 22px 24px rgba(83,35,53,.2));
-  animation: gentleFloat 5s ease-in-out infinite;
-  user-select: none;
-  -webkit-user-drag: none;
-}
-
-@keyframes bouquetEnter {
-  from { opacity:0; transform:translateY(35px) scale(.92); }
-  to { opacity:1; transform:translateY(0) scale(1); }
-}
-
-@keyframes gentleFloat {
-  0%,100% { transform:translateY(0) rotate(-.35deg); }
-  50% { transform:translateY(-9px) rotate(.35deg); }
-}
-
-/* YANDAN GÖRÜNEN LİLA KELEBEKLER */
-.butterfly {
-  position: absolute;
-  width: 66px;
-  height: 58px;
-  z-index: 5;
-  pointer-events: none;
-  filter: drop-shadow(0 3px 5px rgba(84,43,110,.2));
-  animation: butterflyDrift var(--dur,8s) ease-in-out infinite;
-  animation-delay: var(--delay,0s);
-}
-
-.butterfly svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.butterfly .upper {
-  transform-origin: 34px 29px;
-  animation: wingTop .42s ease-in-out infinite alternate;
-}
-
-.butterfly .lower {
-  transform-origin: 34px 30px;
-  animation: wingBottom .42s ease-in-out infinite alternate;
-}
-
-.butterfly .body { fill: #684b7c; }
-
-.butterfly .wing {
-  fill: url(#wingLilac);
-  stroke: #8c69aa;
-  stroke-width: 1.15;
-}
-
-.butterfly .vein {
-  fill: none;
-  stroke: rgba(255,255,255,.78);
-  stroke-width: 1.1;
-  stroke-linecap: round;
-}
-
-@keyframes wingTop {
-  from { transform:scaleY(1); }
-  to { transform:scaleY(.22); }
-}
-
-@keyframes wingBottom {
-  from { transform:scaleY(1); }
-  to { transform:scaleY(.42); }
-}
-
-@keyframes butterflyDrift {
-  0%,100% { translate:0 0; rotate:-7deg; }
-  25% { translate:18px -20px; rotate:5deg; }
-  50% { translate:-4px -34px; rotate:-3deg; }
-  75% { translate:-17px -12px; rotate:8deg; }
-}
-
-.b1 { left:9%; top:28%; --dur:9s; --delay:-2s; transform:scale(.92); }
-.b2 { right:10%; top:24%; --dur:10s; --delay:-5s; transform:scale(.78); }
-.b3 { left:12%; bottom:22%; --dur:8s; --delay:-3s; transform:scale(.72); }
-.b4 { right:11%; bottom:24%; --dur:11s; --delay:-7s; transform:scale(1.02); }
-.b5 { right:25%; top:13%; --dur:9.5s; --delay:-1s; transform:scale(.65); }
-
-/* SON MESAJ */
-#messagePage { padding:35px 24px; }
-
-.message {
-  max-width:780px;
-  width:91%;
-  color:#762d49;
-  font-family:'Great Vibes',cursive;
-  font-size:clamp(25px,3.25vw,40px);
-  line-height:1.52;
-  text-align:center;
-  text-shadow:0 1px 1px rgba(255,240,245,.55);
-  animation:messageIn 2s ease both;
-}
-
-@keyframes messageIn {
-  from { opacity:0; transform:translateY(24px); }
-  to { opacity:1; transform:translateY(0); }
-}
-
-.heart {
-  position:fixed;
-  color:rgba(255,240,246,.72);
-  pointer-events:none;
-  animation:heartFloat 8s linear forwards;
-  z-index:2;
-}
-
-@keyframes heartFloat {
-  from { transform:translateY(0) rotate(0); opacity:0; }
-  10% { opacity:.8; }
-  to { transform:translateY(-110vh) rotate(35deg); opacity:0; }
-}
-
-@media(max-width:600px) {
-  .scene { height:58vh; }
-  .bouquet-wrap { width:94vw; height:70vh; }
-  .butterfly { width:48px; height:44px; }
-  .b1 { left:2%; top:25%; }
-  .b2 { right:2%; top:22%; }
-  .b3 { left:3%; bottom:19%; }
-  .b4 { right:3%; bottom:20%; }
-  .b5 { right:20%; top:12%; }
-  #cakeTitle { top:11%; }
-  .message { font-size:26px; line-height:1.48; }
-  .skip { bottom:8%; }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *,*:before,*:after {
-    animation-duration:.01ms!important;
-    animation-iteration-count:1!important;
-    transition-duration:.01ms!important;
-  }
+.message{
+    width:min(850px,82%);
+    font-size:clamp(16px,2.2vw,23px);
+    line-height:1.9;
+    text-align:center;
+    padding:30px;
+    animation:appear 2s ease both;
+    text-shadow:0 0 12px #fff8;
 }
 </style>
 </head>
 
 <body>
 
-<div id="background"></div>
-<div id="stars"></div>
+<audio id="music" loop preload="auto">
+<source src="https://raw.githubusercontent.com/tunahanyucel41-star/29-11/main/music1.mp3" type="audio/mpeg">
+</audio>
 
-<div id="frame">
-  <i class="corner tl"></i>
-  <i class="corner tr"></i>
-  <i class="corner bl"></i>
-  <i class="corner br"></i>
+<div class="page active" id="page1">
+    <div class="stars"></div>
+    <div class="border"></div>
+    <h1>İyi Doğdun Güzel Kız ❤️</h1>
+    <canvas id="cakeCanvas"></canvas>
+    <button class="skip" onclick="nextPage(2)">SKIP →</button>
 </div>
 
-<audio id="music" src="music1.mp3" loop preload="auto"></audio>
+<div class="page" id="page2">
+    <div class="stars"></div>
+    <div class="border"></div>
 
-<!-- 1. PASTA SAYFASI -->
-<section class="page active" id="page1">
-  <div id="cakeTitle">İyi Doğdun Güzel Kız</div>
-  <div class="scene"><canvas id="cakeCanvas"></canvas></div>
-  <button class="skip" onclick="goToPage(2)">SKIP</button>
-</section>
+    <div class="butterfly" style="top:18%;left:12%;animation-delay:0s">
+        <svg viewBox="0 0 100 100">
+            <g class="wings" fill="#b58bd5" stroke="#8154a4" stroke-width="2">
+                <path d="M50 50 Q5 0 8 40 Q12 75 50 55Z"/>
+                <path d="M50 50 Q95 0 92 40 Q88 75 50 55Z"/>
+            </g>
+            <path d="M50 35 Q45 20 38 18 M50 35 Q55 20 62 18" fill="none" stroke="#754a96" stroke-width="2"/>
+            <path d="M50 35 Q47 60 50 75 Q53 60 50 35" fill="#754a96"/>
+        </svg>
+    </div>
 
-<!-- 2. BUKET SAYFASI -->
-<section class="page" id="page2">
-  <div class="bouquet-wrap">
-    <img class="bouquet-img" src="buket.png" alt="Vişne çürüğü ambalajlı, lila kurdeleli çiçek buketi">
-  </div>
+    <div class="butterfly" style="top:65%;left:15%;animation-delay:2s">
+        <svg viewBox="0 0 100 100">
+            <g class="wings" fill="#d5b2ed" stroke="#9466b7" stroke-width="2">
+                <path d="M50 50 Q5 0 8 40 Q12 75 50 55Z"/>
+                <path d="M50 50 Q95 0 92 40 Q88 75 50 55Z"/>
+            </g>
+            <path d="M50 35 Q45 20 38 18 M50 35 Q55 20 62 18" fill="none" stroke="#754a96" stroke-width="2"/>
+            <path d="M50 35 Q47 60 50 75 Q53 60 50 35" fill="#754a96"/>
+        </svg>
+    </div>
 
-  <!-- Kelebek 1 -->
-  <div class="butterfly b1" aria-hidden="true">
-    <svg viewBox="0 0 70 60">
-      <defs>
-        <linearGradient id="wingLilac" x1="0" y1="0" x2="1" y2="1">
-          <stop stop-color="#f4e6ff"/>
-          <stop offset=".48" stop-color="#cda5f3"/>
-          <stop offset="1" stop-color="#9872c4"/>
-        </linearGradient>
-      </defs>
-      <g class="upper">
-        <path class="wing" d="M34 29 C20 2 2 3 5 19 C7 29 21 32 34 30Z"/>
-        <path class="vein" d="M33 29 Q18 12 8 13 M30 28 Q18 25 10 22"/>
-      </g>
-      <g class="lower">
-        <path class="wing" d="M34 30 C18 28 11 40 18 49 C24 56 32 43 36 32Z"/>
-        <path class="vein" d="M33 31 Q23 39 21 47"/>
-      </g>
-      <path class="body" d="M34 22 Q39 29 35 39 Q31 34 34 22Z"/>
-      <path d="M34 23 Q29 16 26 17 M35 23 Q39 15 43 16" fill="none" stroke="#684b7c" stroke-width="1.1" stroke-linecap="round"/>
-    </svg>
-  </div>
+    <div class="butterfly" style="top:25%;right:14%;animation-delay:1s">
+        <svg viewBox="0 0 100 100">
+            <g class="wings" fill="#c49be2" stroke="#8154a4" stroke-width="2">
+                <path d="M50 50 Q5 0 8 40 Q12 75 50 55Z"/>
+                <path d="M50 50 Q95 0 92 40 Q88 75 50 55Z"/>
+            </g>
+            <path d="M50 35 Q45 20 38 18 M50 35 Q55 20 62 18" fill="none" stroke="#754a96" stroke-width="2"/>
+            <path d="M50 35 Q47 60 50 75 Q53 60 50 35" fill="#754a96"/>
+        </svg>
+    </div>
 
-  <!-- Kelebek 2 -->
-  <div class="butterfly b2" aria-hidden="true">
-    <svg viewBox="0 0 70 60">
-      <defs>
-        <linearGradient id="wingLilac2" x1="0" y1="0" x2="1" y2="1">
-          <stop stop-color="#f4e6ff"/>
-          <stop offset=".48" stop-color="#cda5f3"/>
-          <stop offset="1" stop-color="#9872c4"/>
-        </linearGradient>
-      </defs>
-      <g class="upper">
-        <path d="M34 29 C20 2 2 3 5 19 C7 29 21 32 34 30Z" fill="url(#wingLilac2)" stroke="#8c69aa" stroke-width="1.2"/>
-        <path class="vein" d="M33 29 Q18 12 8 13 M30 28 Q18 25 10 22"/>
-      </g>
-      <g class="lower">
-        <path d="M34 30 C18 28 11 40 18 49 C24 56 32 43 36 32Z" fill="url(#wingLilac2)" stroke="#8c69aa" stroke-width="1.2"/>
-        <path class="vein" d="M33 31 Q23 39 21 47"/>
-      </g>
-      <path class="body" d="M34 22 Q39 29 35 39 Q31 34 34 22Z"/>
-      <path d="M34 23 Q29 16 26 17 M35 23 Q39 15 43 16" fill="none" stroke="#684b7c" stroke-width="1.1" stroke-linecap="round"/>
-    </svg>
-  </div>
+    <div class="butterfly" style="top:72%;right:12%;animation-delay:3s">
+        <svg viewBox="0 0 100 100">
+            <g class="wings" fill="#d9b7ed" stroke="#9466b7" stroke-width="2">
+                <path d="M50 50 Q5 0 8 40 Q12 75 50 55Z"/>
+                <path d="M50 50 Q95 0 92 40 Q88 75 50 55Z"/>
+            </g>
+            <path d="M50 35 Q45 20 38 18 M50 35 Q55 20 62 18" fill="none" stroke="#754a96" stroke-width="2"/>
+            <path d="M50 35 Q47 60 50 75 Q53 60 50 35" fill="#754a96"/>
+        </svg>
+    </div>
 
-  <!-- Kelebek 3 -->
-  <div class="butterfly b3" aria-hidden="true">
-    <svg viewBox="0 0 70 60">
-      <defs>
-        <linearGradient id="wingLilac3" x1="0" y1="0" x2="1" y2="1">
-          <stop stop-color="#f4e6ff"/>
-          <stop offset=".48" stop-color="#cda5f3"/>
-          <stop offset="1" stop-color="#9872c4"/>
-        </linearGradient>
-      </defs>
-      <g class="upper">
-        <path d="M34 29 C20 2 2 3 5 19 C7 29 21 32 34 30Z" fill="url(#wingLilac3)" stroke="#8c69aa" stroke-width="1.2"/>
-        <path class="vein" d="M33 29 Q18 12 8 13 M30 28 Q18 25 10 22"/>
-      </g>
-      <g class="lower">
-        <path d="M34 30 C18 28 11 40 18 49 C24 56 32 43 36 32Z" fill="url(#wingLilac3)" stroke="#8c69aa" stroke-width="1.2"/>
-        <path class="vein" d="M33 31 Q23 39 21 47"/>
-      </g>
-      <path class="body" d="M34 22 Q39 29 35 39 Q31 34 34 22Z"/>
-      <path d="M34 23 Q29 16 26 17 M35 23 Q39 15 43 16" fill="none" stroke="#684b7c" stroke-width="1.1" stroke-linecap="round"/>
-    </svg>
-  </div>
+    <div class="butterfly" style="top:45%;left:5%;animation-delay:4s">
+        <svg viewBox="0 0 100 100">
+            <g class="wings" fill="#b58bd5" stroke="#8154a4" stroke-width="2">
+                <path d="M50 50 Q5 0 8 40 Q12 75 50 55Z"/>
+                <path d="M50 50 Q95 0 92 40 Q88 75 50 55Z"/>
+            </g>
+            <path d="M50 35 Q45 20 38 18 M50 35 Q55 20 62 18" fill="none" stroke="#754a96" stroke-width="2"/>
+            <path d="M50 35 Q47 60 50 75 Q53 60 50 35" fill="#754a96"/>
+        </svg>
+    </div>
 
-  <!-- Kelebek 4 -->
-  <div class="butterfly b4" aria-hidden="true">
-    <svg viewBox="0 0 70 60">
-      <defs>
-        <linearGradient id="wingLilac4" x1="0" y1="0" x2="1" y2="1">
-          <stop stop-color="#f4e6ff"/>
-          <stop offset=".48" stop-color="#cda5f3"/>
-          <stop offset="1" stop-color="#9872c4"/>
-        </linearGradient>
-      </defs>
-      <g class="upper">
-        <path d="M34 29 C20 2 2 3 5 19 C7 29 21 32 34 30Z" fill="url(#wingLilac4)" stroke="#8c69aa" stroke-width="1.2"/>
-        <path class="vein" d="M33 29 Q18 12 8 13 M30 28 Q18 25 10 22"/>
-      </g>
-      <g class="lower">
-        <path d="M34 30 C18 28 11 40 18 49 C24 56 32 43 36 32Z" fill="url(#wingLilac4)" stroke="#8c69aa" stroke-width="1.2"/>
-        <path class="vein" d="M33 31 Q23 39 21 47"/>
-      </g>
-      <path class="body" d="M34 22 Q39 29 35 39 Q31 34 34 22Z"/>
-      <path d="M34 23 Q29 16 26 17 M35 23 Q39 15 43 16" fill="none" stroke="#684b7c" stroke-width="1.1" stroke-linecap="round"/>
-    </svg>
-  </div>
+    <img class="bouquet-img" src="buket.png" alt="Çiçek buketi">
+    <button class="skip" onclick="nextPage(3)">SKIP →</button>
+</div>
 
-  <!-- Kelebek 5 -->
-  <div class="butterfly b5" aria-hidden="true">
-    <svg viewBox="0 0 70 60">
-      <defs>
-        <linearGradient id="wingLilac5" x1="0" y1="0" x2="1" y2="1">
-          <stop stop-color="#f4e6ff"/>
-          <stop offset=".48" stop-color="#cda5f3"/>
-          <stop offset="1" stop-color="#9872c4"/>
-        </linearGradient>
-      </defs>
-      <g class="upper">
-        <path d="M34 29 C20 2 2 3 5 19 C7 29 21 32 34 30Z" fill="url(#wingLilac5)" stroke="#8c69aa" stroke-width="1.2"/>
-        <path class="vein" d="M33 29 Q18 12 8 13 M30 28 Q18 25 10 22"/>
-      </g>
-      <g class="lower">
-        <path d="M34 30 C18 28 11 40 18 49 C24 56 32 43 36 32Z" fill="url(#wingLilac5)" stroke="#8c69aa" stroke-width="1.2"/>
-        <path class="vein" d="M33 31 Q23 39 21 47"/>
-      </g>
-      <path class="body" d="M34 22 Q39 29 35 39 Q31 34 34 22Z"/>
-      <path d="M34 23 Q29 16 26 17 M35 23 Q39 15 43 16" fill="none" stroke="#684b7c" stroke-width="1.1" stroke-linecap="round"/>
-    </svg>
-  </div>
+<div class="page" id="page3">
+    <div class="stars"></div>
+    <div class="border"></div>
+    <div class="message">
+        İyi ki doğdun güzel kız. ❤️ Umarım yeni yaşın sana hep mutluluk, huzur ve bolca kahkaha getirir. Dilerim kalbinden geçen her şey bir gün gerçek olur, yüzündeki gülümseme hiçbir zaman eksilmez. Hayat karşına hep güzel şeyler çıkarsın, hiçbir zaman kendini üzgün ve yalnız hissetme. Senin mutlu olman benim için gerçekten çok değerli. İyi ki hayatımdasın, iyi ki tanımışım seni. Daha birlikte nice güzel anılar biriktirelim. Seni çok seviyorum, nice mutlu yaşlara güzel kız. ❤️
+    </div>
+</div>
 
-  <button class="skip" onclick="goToPage(3)">SKIP</button>
-</section>
-
-<!-- 3. MESAJ SAYFASI -->
-<section class="page" id="page3">
-  <div class="message">
-    İyi ki doğdun güzel kız. ❤️ Umarım yeni yaşın sana hep mutluluk, huzur ve bolca kahkaha getirir. Dilerim kalbinden geçen her şey bir gün gerçek olur, yüzündeki gülümseme hiçbir zaman eksilmez. Hayat karşına hep güzel şeyler çıkarsın, hiçbir zaman kendini üzgün ve yalnız hissetme. Senin mutlu olman benim için gerçekten çok değerli. İyi ki hayatımdasın, iyi ki tanımışım seni. Daha birlikte nice güzel anılar biriktirelim. Seni çok seviyorum, nice mutlu yaşlara güzel kız. ❤️
-  </div>
-</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
 <script>
-/* YILDIZLAR */
-const stars = document.getElementById('stars');
-
-for(let i=0;i<125;i++){
-  const s=document.createElement('i');
-  s.className='star';
-  s.style.left=Math.random()*100+'%';
-  s.style.top=Math.random()*100+'%';
-  s.style.animationDelay=Math.random()*4+'s';
-  s.style.animationDuration=(2+Math.random()*4)+'s';
-  stars.appendChild(s);
-}
-
-/* SAYFA GEÇİŞLERİ */
 let currentPage=1;
 
-function goToPage(n){
-  if(n<=currentPage)return;
-
-  document.getElementById('page'+currentPage).classList.remove('active');
-  currentPage=n;
-  document.getElementById('page'+n).classList.add('active');
-
-  if(n===3)startHearts();
-}
-
-/* MÜZİK */
-const music=document.getElementById('music');
-
 function startMusic(){
-  music.play().catch(()=>{});
-  document.removeEventListener('pointerdown',startMusic);
-  document.removeEventListener('keydown',startMusic);
+    const music=document.getElementById("music");
+    music.volume=0.65;
+    music.play().catch(()=>{});
+    document.removeEventListener("click",startMusic);
+}
+document.addEventListener("click",startMusic);
+
+function nextPage(n){
+    document.getElementById("page"+currentPage).classList.remove("active");
+    currentPage=n;
+    document.getElementById("page"+n).classList.add("active");
+    startMusic();
 }
 
-window.addEventListener('load',startMusic);
-document.addEventListener('pointerdown',startMusic);
-document.addEventListener('keydown',startMusic);
-
-/* KALPLER */
-let heartTimer=null;
-
-function startHearts(){
-  if(heartTimer)return;
-
-  heartTimer=setInterval(()=>{
-    if(currentPage!==3)return;
-
-    const h=document.createElement('span');
-    h.className='heart';
-    h.textContent=Math.random()>.5?'♥':'♡';
-    h.style.left=Math.random()*100+'%';
-    h.style.bottom='-25px';
-    h.style.fontSize=(13+Math.random()*20)+'px';
-    h.style.animationDuration=(6+Math.random()*5)+'s';
-
-    document.body.appendChild(h);
-    setTimeout(()=>h.remove(),11000);
-  },850);
-}
-</script>
-
-<!-- 3D PASTA -->
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-
-const canvas=document.getElementById('cakeCanvas');
+/* 3D CAKE */
+const canvas=document.getElementById("cakeCanvas");
 const scene=new THREE.Scene();
-
-const camera=new THREE.PerspectiveCamera(35,1,.1,100);
-camera.position.set(0,3.1,9);
-camera.lookAt(0,1.3,0);
-
-const renderer=new THREE.WebGLRenderer({
-  canvas,
-  alpha:true,
-  antialias:true,
-  powerPreference:'high-performance'
-});
-
+const camera=new THREE.PerspectiveCamera(45,window.innerWidth/(window.innerHeight*.65),.1,100);
+camera.position.set(0,3.2,8);
+const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.2;
+renderer.setSize(window.innerWidth,window.innerHeight*.65);
 
-scene.add(new THREE.HemisphereLight(0xffeaf1,0x60404a,2));
+scene.add(new THREE.AmbientLight(0xffffff,1.1));
+const light=new THREE.DirectionalLight(0xffffff,2);
+light.position.set(4,7,5);
+scene.add(light);
 
-const key=new THREE.DirectionalLight(0xfff1e8,3);
-key.position.set(-4,8,6);
-key.castShadow=true;
-scene.add(key);
+const cake=new THREE.Group();
+scene.add(cake);
 
-const fill=new THREE.PointLight(0xff9fbd,1.6,20);
-fill.position.set(4,3,4);
-scene.add(fill);
+const cakeMat=new THREE.MeshStandardMaterial({color:0xc66e91,roughness:.35});
+const creamMat=new THREE.MeshStandardMaterial({color:0xf7dce5,roughness:.4});
+const plateMat=new THREE.MeshStandardMaterial({color:0xe9c6d3,metalness:.25,roughness:.25});
 
-const rim=new THREE.PointLight(0xffffff,1.8,18);
-rim.position.set(-3,4,-4);
-scene.add(rim);
-
-const root=new THREE.Group();
-scene.add(root);
-
-const mat=(c,r=.45,m=0)=>new THREE.MeshStandardMaterial({
-  color:c,
-  roughness:r,
-  metalness:m
-});
-
-function mesh(g,m,p,x=0,y=0,z=0){
-  const o=new THREE.Mesh(g,m);
-  o.position.set(x,y,z);
-  o.castShadow=true;
-  o.receiveShadow=true;
-  p.add(o);
-  return o;
+function cylinder(radius,height,material,y){
+    const mesh=new THREE.Mesh(
+        new THREE.CylinderGeometry(radius,radius,height,96),
+        material
+    );
+    mesh.position.y=y;
+    cake.add(mesh);
+    return mesh;
 }
 
-function cyl(rt,rb,h,m,y){
-  return mesh(
-    new THREE.CylinderGeometry(rt,rb,h,112),
-    m,root,0,y,0
-  );
-}
+cylinder(1.8,.22,plateMat,-1.1);
+cylinder(1.5,1.5,cakeMat,-.25);
+cylinder(1.53,.13,creamMat,.53);
 
-const plate=mat(0xf5dce5,.23,.15);
-const pink=mat(0xc77e98,.32);
-const light=mat(0xe4a5b8,.34);
-const wine=mat(0x873c59,.32);
-const cream=mat(0xffeaf0,.3);
-const berry=mat(0xb92342,.25);
-const berryLight=mat(0xff7180,.3);
-const leaf=mat(0x416b43,.7);
-
-cyl(2.3,2.3,.12,plate,.12);
-cyl(2.12,2.12,.07,mat(0xffe9ef,.25),.21);
-
-let rimPlate=mesh(
-  new THREE.TorusGeometry(2.18,.035,12,120),
-  mat(0xb96e88,.25,.3),root,0,.2,0
+const frosting=new THREE.Mesh(
+    new THREE.TorusGeometry(1.48,.09,16,100),
+    creamMat
 );
-rimPlate.rotation.x=Math.PI/2;
+frosting.rotation.x=Math.PI/2;
+frosting.position.y=.48;
+cake.add(frosting);
 
-cyl(1.72,1.78,1.48,pink,1.02);
-
-function ring(r,t,m,y){
-  let o=mesh(new THREE.TorusGeometry(r,t,12,128),m,root,0,y,0);
-  o.rotation.x=Math.PI/2;
-}
-
-ring(1.74,.065,wine,.34);
-ring(1.73,.045,light,1.72);
-cyl(1.72,1.72,.07,light,1.78);
-
-/* ÜST KREMA */
-for(let i=0;i<18;i++){
-  let a=i/18*Math.PI*2;
-  let d=mesh(
-    new THREE.SphereGeometry(.17,24,20),
-    cream,root,
-    Math.cos(a)*1.43,
-    1.86,
-    Math.sin(a)*1.43
-  );
-  d.scale.set(.85,.65,.85);
-}
-
-/* YAN SÜSLEMELER */
-for(let i=0;i<30;i++){
-  let a=i/30*Math.PI*2;
-  mesh(
-    new THREE.SphereGeometry(.04,14,12),
-    wine,root,
-    Math.cos(a)*1.785,
-    .62,
-    Math.sin(a)*1.785
-  );
-}
-
-/* ÇİLEKLER */
-function strawberry(x,y,z,s,a){
-  let g=new THREE.Group();
-  g.position.set(x,y,z);
-  g.rotation.y=a;
-  g.scale.setScalar(s);
-  root.add(g);
-
-  let b=mesh(
-    new THREE.SphereGeometry(.27,32,28),
-    berry,g,0,.02,0
-  );
-  b.scale.set(.78,1.05,.72);
-
-  let tip=mesh(
-    new THREE.ConeGeometry(.12,.25,28),
-    berry,g,0,-.18,0
-  );
-  tip.rotation.x=Math.PI;
-
-  for(let i=0;i<18;i++){
-    let yy=-.12+Math.random()*.32;
-    let ang=Math.random()*Math.PI*2;
-    let rr=.205*Math.sqrt(Math.max(.05,1-Math.pow(yy/.33,2)));
-
-    mesh(
-      new THREE.SphereGeometry(.011,8,8),
-      berryLight,g,
-      Math.cos(ang)*rr,
-      yy,
-      Math.sin(ang)*rr
+/* Strawberries */
+const strawberryMat=new THREE.MeshStandardMaterial({color:0xc92545,roughness:.35});
+for(let i=0;i<9;i++){
+    const angle=i*Math.PI*2/9;
+    const berry=new THREE.Mesh(
+        new THREE.SphereGeometry(.16,24,24),
+        strawberryMat
     );
-  }
-
-  for(let i=0;i<5;i++){
-    let ang=i/5*Math.PI*2;
-    let l=mesh(
-      new THREE.SphereGeometry(.1,12,10),
-      leaf,g,
-      Math.cos(ang)*.08,
-      .25,
-      Math.sin(ang)*.08
-    );
-    l.scale.set(.55,.18,1.4);
-    l.rotation.y=ang;
-  }
+    berry.scale.set(.8,1.25,.8);
+    berry.position.set(Math.cos(angle)*1.05,.72,Math.sin(angle)*1.05);
+    cake.add(berry);
 }
-
-[
-  [0,1.98,1.08,.78],
-  [1.05,1.97,.35,.72],
-  [-1.05,1.97,.32,.76],
-  [-.55,1.97,-.9,.72],
-  [.7,1.97,-.82,.75]
-].forEach(p=>strawberry(...p,Math.random()*6));
-
-/* MUMLAR */
-for(let i=0;i<3;i++){
-  let x=(i-1)*.38;
-
-  mesh(
-    new THREE.CylinderGeometry(.052,.052,.62,24),
-    mat(0xfff0e7,.3),
-    root,x,2.12,-.1
-  );
-
-  let flame=mesh(
-    new THREE.SphereGeometry(.075,20,16),
-    new THREE.MeshBasicMaterial({color:0xffb34e}),
-    root,x,2.51,-.1
-  );
-
-  flame.scale.set(.7,1.5,.7);
-
-  let glow=new THREE.PointLight(0xffa64c,.45,2);
-  glow.position.set(x,2.6,-.1);
-  root.add(glow);
-}
-
-/* BOYUT VE ANİMASYON */
-function resize(){
-  let w=canvas.clientWidth;
-  let h=canvas.clientHeight;
-
-  if(!w||!h)return;
-
-  renderer.setSize(w,h,false);
-  camera.aspect=w/h;
-  camera.updateProjectionMatrix();
-}
-
-new ResizeObserver(resize).observe(canvas);
-resize();
-
-const clock=new THREE.Clock();
 
 function animate(){
-  requestAnimationFrame(animate);
-
-  let t=clock.getElapsedTime();
-
-  root.rotation.y=t*.42;
-  root.position.y=Math.sin(t*.9)*.035;
-
-  renderer.render(scene,camera);
+    requestAnimationFrame(animate);
+    cake.rotation.y+=.006;
+    renderer.render(scene,camera);
 }
-
 animate();
+
+window.addEventListener("resize",()=>{
+    camera.aspect=window.innerWidth/(window.innerHeight*.65);
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth,window.innerHeight*.65);
+});
 </script>
 
 </body>
 </html>
-
