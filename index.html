@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -7,12 +8,14 @@
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+
 body{
     overflow:hidden;
-    background:radial-gradient(circle at center,#e9b9c9,#d99aae);
+    background:radial-gradient(circle at center,#edc2d0 0%,#dfa6ba 65%,#d58da8 100%);
     font-family:'Segoe Script',cursive;
     color:#922e59;
 }
+
 .page{
     position:absolute;
     inset:0;
@@ -21,23 +24,34 @@ body{
     justify-content:center;
     flex-direction:column;
     opacity:0;
-    pointer-events:none;
-    transition:opacity 1.2s ease;
+    visibility:hidden;
+    transition:opacity 1.2s ease,visibility 1.2s;
 }
-.page.active{opacity:1;pointer-events:auto}
+
+.page.active{
+    opacity:1;
+    visibility:visible;
+}
+
 .stars{
     position:absolute;
     inset:0;
     pointer-events:none;
     background-image:
-    radial-gradient(2px 2px at 20% 30%,white,transparent),
-    radial-gradient(2px 2px at 70% 20%,white,transparent),
-    radial-gradient(2px 2px at 40% 80%,white,transparent),
-    radial-gradient(2px 2px at 85% 65%,white,transparent);
+    radial-gradient(2px 2px at 20% 30%,#fff,transparent),
+    radial-gradient(2px 2px at 70% 20%,#fff,transparent),
+    radial-gradient(2px 2px at 40% 80%,#fff,transparent),
+    radial-gradient(2px 2px at 85% 65%,#fff,transparent),
+    radial-gradient(1px 1px at 50% 50%,#fff,transparent);
     background-size:180px 180px;
     animation:twinkle 4s infinite alternate;
 }
-@keyframes twinkle{from{opacity:.3}to{opacity:1}}
+
+@keyframes twinkle{
+    from{opacity:.3}
+    to{opacity:1}
+}
+
 .border{
     position:absolute;
     inset:15px;
@@ -46,63 +60,88 @@ body{
     box-shadow:0 0 18px #a9436c,inset 0 0 18px #a9436c;
     pointer-events:none;
 }
+
 h1{
     position:absolute;
     top:8%;
     font-size:clamp(25px,5vw,48px);
     text-shadow:0 0 15px #fff;
     text-align:center;
+    z-index:5;
 }
+
 .skip{
     position:absolute;
     bottom:35px;
     right:40px;
     border:1px solid #a9436c;
     color:#922e59;
-    background:#ffffff45;
+    background:#ffffff55;
     padding:12px 28px;
     border-radius:30px;
     cursor:pointer;
     letter-spacing:3px;
     z-index:20;
     transition:.3s;
+    font-size:14px;
 }
-.skip:hover{background:#a9436c;color:white}
+
+.skip:hover{
+    background:#a9436c;
+    color:white;
+    transform:scale(1.08);
+}
+
 #cakeCanvas{
     width:100%;
     height:65%;
 }
+
 .bouquet-img{
     width:min(75vw,550px);
     max-height:75vh;
     object-fit:contain;
     filter:drop-shadow(0 15px 20px #71324b55);
     animation:appear 2s ease both;
+    z-index:4;
 }
+
 @keyframes appear{
     from{opacity:0;transform:translateY(60px) scale(.8)}
     to{opacity:1;transform:translateY(0) scale(1)}
 }
+
 .butterfly{
     position:absolute;
     width:48px;
-    animation:fly 8s ease-in-out infinite;
     z-index:2;
     pointer-events:none;
+    animation:fly 9s ease-in-out infinite;
 }
-.butterfly svg{width:100%;overflow:visible}
+
+.butterfly svg{
+    width:100%;
+    overflow:visible;
+}
+
 .wings{
     transform-origin:50% 50%;
     animation:flap .35s ease-in-out infinite alternate;
 }
-@keyframes flap{from{transform:scaleX(.25)}to{transform:scaleX(1)}}
-@keyframes fly{
-    0%{transform:translate(0,0) rotate(-10deg)}
-    25%{transform:translate(35px,-45px) rotate(12deg)}
-    50%{transform:translate(-20px,-80px) rotate(-8deg)}
-    75%{transform:translate(-50px,-25px) rotate(15deg)}
-    100%{transform:translate(0,0) rotate(-10deg)}
+
+@keyframes flap{
+    from{transform:scaleX(.2)}
+    to{transform:scaleX(1)}
 }
+
+@keyframes fly{
+    0%{translate:0 0;rotate:-10deg}
+    25%{translate:35px -45px;rotate:12deg}
+    50%{translate:-20px -80px;rotate:-8deg}
+    75%{translate:-50px -25px;rotate:15deg}
+    100%{translate:0 0;rotate:-10deg}
+}
+
 .message{
     width:min(850px,82%);
     font-size:clamp(16px,2.2vw,23px);
@@ -111,24 +150,45 @@ h1{
     padding:30px;
     animation:appear 2s ease both;
     text-shadow:0 0 12px #fff8;
+    z-index:3;
+}
+
+@media(max-width:600px){
+    .message{
+        width:90%;
+        font-size:16px;
+        line-height:1.7;
+        padding:15px;
+    }
+    .bouquet-img{
+        width:90vw;
+    }
+    .skip{
+        right:25px;
+        bottom:25px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<audio id="music" loop preload="auto">
-<source src="https://raw.githubusercontent.com/tunahanyucel41-star/29-11/main/music1.mp3" type="audio/mpeg">
-</audio>
+<!-- MÜZİK -->
+<audio id="music" src="./music1.mp3" preload="auto" loop></audio>
 
+<!-- SAYFA 1: PASTA -->
 <div class="page active" id="page1">
     <div class="stars"></div>
     <div class="border"></div>
+
     <h1>İyi Doğdun Güzel Kız ❤️</h1>
+
     <canvas id="cakeCanvas"></canvas>
+
     <button class="skip" onclick="nextPage(2)">SKIP →</button>
 </div>
 
+<!-- SAYFA 2: BUKET -->
 <div class="page" id="page2">
     <div class="stars"></div>
     <div class="border"></div>
@@ -188,13 +248,16 @@ h1{
         </svg>
     </div>
 
-    <img class="bouquet-img" src="buket.png" alt="Çiçek buketi">
+    <img class="bouquet-img" src="./buket.png" alt="Çiçek buketi">
+
     <button class="skip" onclick="nextPage(3)">SKIP →</button>
 </div>
 
+<!-- SAYFA 3: MESAJ -->
 <div class="page" id="page3">
     <div class="stars"></div>
     <div class="border"></div>
+
     <div class="message">
         İyi ki doğdun güzel kız. ❤️ Umarım yeni yaşın sana hep mutluluk, huzur ve bolca kahkaha getirir. Dilerim kalbinden geçen her şey bir gün gerçek olur, yüzündeki gülümseme hiçbir zaman eksilmez. Hayat karşına hep güzel şeyler çıkarsın, hiçbir zaman kendini üzgün ve yalnız hissetme. Senin mutlu olman benim için gerçekten çok değerli. İyi ki hayatımdasın, iyi ki tanımışım seni. Daha birlikte nice güzel anılar biriktirelim. Seni çok seviyorum, nice mutlu yaşlara güzel kız. ❤️
     </div>
@@ -203,33 +266,73 @@ h1{
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
 <script>
+/* MÜZİK KONTROLÜ */
+
+const music = document.getElementById("music");
+music.volume = 0.65;
+
+function playMusic(){
+    if(music.paused){
+        music.play().catch(error=>{
+            console.log("Müzik başlatılamadı:",error);
+        });
+    }
+}
+
+// Sayfa açıldığında otomatik başlatmayı dene
+window.addEventListener("load",()=>{
+    playMusic();
+});
+
+// Tarayıcı izin vermezse ilk kullanıcı etkileşiminde başlat
+document.addEventListener("click",playMusic);
+document.addEventListener("touchstart",playMusic);
+
+/* SAYFA GEÇİŞLERİ */
+
 let currentPage=1;
 
-function startMusic(){
-    const music=document.getElementById("music");
-    music.volume=0.65;
-    music.play().catch(()=>{});
-    document.removeEventListener("click",startMusic);
-}
-document.addEventListener("click",startMusic);
-
 function nextPage(n){
-    document.getElementById("page"+currentPage).classList.remove("active");
+    playMusic();
+
+    const oldPage=document.getElementById("page"+currentPage);
+    const newPage=document.getElementById("page"+n);
+
+    oldPage.classList.remove("active");
+
+    setTimeout(()=>{
+        newPage.classList.add("active");
+    },100);
+
     currentPage=n;
-    document.getElementById("page"+n).classList.add("active");
-    startMusic();
 }
 
-/* 3D CAKE */
+/* 3D PASTA */
+
 const canvas=document.getElementById("cakeCanvas");
+
 const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(45,window.innerWidth/(window.innerHeight*.65),.1,100);
+
+const camera=new THREE.PerspectiveCamera(
+    45,
+    window.innerWidth/(window.innerHeight*.65),
+    .1,
+    100
+);
+
 camera.position.set(0,3.2,8);
-const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+
+const renderer=new THREE.WebGLRenderer({
+    canvas:canvas,
+    alpha:true,
+    antialias:true
+});
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
 renderer.setSize(window.innerWidth,window.innerHeight*.65);
 
 scene.add(new THREE.AmbientLight(0xffffff,1.1));
+
 const light=new THREE.DirectionalLight(0xffffff,2);
 light.position.set(4,7,5);
 scene.add(light);
@@ -237,56 +340,97 @@ scene.add(light);
 const cake=new THREE.Group();
 scene.add(cake);
 
-const cakeMat=new THREE.MeshStandardMaterial({color:0xc66e91,roughness:.35});
-const creamMat=new THREE.MeshStandardMaterial({color:0xf7dce5,roughness:.4});
-const plateMat=new THREE.MeshStandardMaterial({color:0xe9c6d3,metalness:.25,roughness:.25});
+const cakeMat=new THREE.MeshStandardMaterial({
+    color:0xc66e91,
+    roughness:.35
+});
+
+const creamMat=new THREE.MeshStandardMaterial({
+    color:0xf7dce5,
+    roughness:.4
+});
+
+const plateMat=new THREE.MeshStandardMaterial({
+    color:0xe9c6d3,
+    metalness:.25,
+    roughness:.25
+});
 
 function cylinder(radius,height,material,y){
     const mesh=new THREE.Mesh(
         new THREE.CylinderGeometry(radius,radius,height,96),
         material
     );
+
     mesh.position.y=y;
     cake.add(mesh);
     return mesh;
 }
 
+// Tabak
 cylinder(1.8,.22,plateMat,-1.1);
+
+// Pasta gövdesi
 cylinder(1.5,1.5,cakeMat,-.25);
+
+// Krema üstü
 cylinder(1.53,.13,creamMat,.53);
 
+// Kenar kreması
 const frosting=new THREE.Mesh(
     new THREE.TorusGeometry(1.48,.09,16,100),
     creamMat
 );
+
 frosting.rotation.x=Math.PI/2;
 frosting.position.y=.48;
 cake.add(frosting);
 
-/* Strawberries */
-const strawberryMat=new THREE.MeshStandardMaterial({color:0xc92545,roughness:.35});
+// Çilekler
+const strawberryMat=new THREE.MeshStandardMaterial({
+    color:0xc92545,
+    roughness:.35
+});
+
 for(let i=0;i<9;i++){
     const angle=i*Math.PI*2/9;
+
     const berry=new THREE.Mesh(
         new THREE.SphereGeometry(.16,24,24),
         strawberryMat
     );
+
     berry.scale.set(.8,1.25,.8);
-    berry.position.set(Math.cos(angle)*1.05,.72,Math.sin(angle)*1.05);
+
+    berry.position.set(
+        Math.cos(angle)*1.05,
+        .72,
+        Math.sin(angle)*1.05
+    );
+
     cake.add(berry);
 }
 
+// Animasyon
 function animate(){
     requestAnimationFrame(animate);
+
     cake.rotation.y+=.006;
+
     renderer.render(scene,camera);
 }
+
 animate();
 
+// Ekran boyutu değişince 3D sahneyi güncelle
 window.addEventListener("resize",()=>{
     camera.aspect=window.innerWidth/(window.innerHeight*.65);
     camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth,window.innerHeight*.65);
+
+    renderer.setSize(
+        window.innerWidth,
+        window.innerHeight*.65
+    );
 });
 </script>
 
